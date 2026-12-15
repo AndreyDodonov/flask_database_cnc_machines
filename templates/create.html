@@ -5,36 +5,38 @@
 {% block content %}
 <h1>Добавить станок</h1>
 
-<form method="post" action="{{ url_for('create') }}">
-  <p>
-    <label for="model">Модель*:</label><br>
+<form class="form-box" method="post" action="{{ url_for('create') }}">
+  <div class="form-group">
+    <label for="model">Модель*:</label>
     <input id="model" type="text" name="model" value="{{ form.model or '' }}" required>
-  </p>
-  <p>
-    <label for="machine_type">Тип станка*:</label><br>
+  </div>
+  <div class="form-group">
+    <label for="machine_type">Тип станка*:</label>
     <input id="machine_type" type="text" name="machine_type" value="{{ form.machine_type or '' }}"
       placeholder="Токарный, Фрезерный, Шлифовальный..." required>
-  </p>
-  <p>
-    <label for="cnc_system">Система ЧПУ*:</label><br>
+  </div>
+  <div class="form-group">
+    <label for="cnc_system">Система ЧПУ*:</label>
     <input id="cnc_system" type="text" name="cnc_system" value="{{ form.cnc_system or '' }}"
       placeholder="Sinumerik 840D, Fanuc 0i-TF..." required>
-  </p>
-  <p>
-    <label for="machine_manufacturer">Производитель*:</label><br>
+  </div>
+  <div class="form-group">
+    <label for="machine_manufacturer">Производитель*:</label>
     <input id="machine_manufacturer" type="text" name="machine_manufacturer"
       value="{{ form.machine_manufacturer or '' }}" required>
-  </p>
-  <p>
-    <label for="inventory_number">Инвентарный номер*:</label><br>
+  </div>
+  <div class="form-group">
+    <label for="inventory_number">Инвентарный номер*:</label>
     <input id="inventory_number" type="text" name="inventory_number" value="{{ form.inventory_number or '' }}" required>
-  </p>
-  <p>
-    <label for="machine_description">Описание:</label><br>
-    <textarea id="machine_description" name="machine_description" rows="3"
-      cols="40">{{ form.machine_description or '' }}</textarea>
-  </p>
-  <button type="submit">Сохранить</button>
-  <a href="{{ url_for('index') }}">Отмена</a>
+  </div>
+  <div class="form-group">
+    <label for="machine_description">Описание:</label>
+    <textarea id="machine_description" name="machine_description"
+      rows="3">{{ form.machine_description or '' }}</textarea>
+  </div>
+  <div class="toolbar">
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+    <a class="btn" href="{{ url_for('index') }}">Отмена</a>
+  </div>
 </form>
 {% endblock %}

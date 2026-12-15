@@ -5,19 +5,19 @@
 {% block content %}
 <h1>Парк станков с ЧПУ</h1>
 
-<form method="get" action="{{ url_for('index') }}">
+<form class="toolbar" method="get" action="{{ url_for('index') }}">
   <label for="q">Поиск по названию/модели:</label>
   <input id="q" type="text" name="q" value="{{ search }}" placeholder="Например, CTX или VF-2">
-  <button type="submit">Найти</button>
+  <button class="btn btn-primary" type="submit">Найти</button>
   {% if search %}
-  <a href="{{ url_for('index') }}">Сбросить</a>
+  <a class="btn" href="{{ url_for('index') }}">Сбросить</a>
   {% endif %}
 </form>
 
 <p>Найдено станков: {{ machines|length }}</p>
 
 {% if machines %}
-<table border="1" cellpadding="6" cellspacing="0">
+<table class="table">
   <thead>
     <tr>
       <th>ID</th>
@@ -40,10 +40,11 @@
       <td>{{ m.machine_manufacturer }}</td>
       <td>{{ m.inventory_number }}</td>
       <td>{{ m.machine_description or '—' }}</td>
-      <td>
-        <a href="{{ url_for('edit', machine_id=m.id) }}">Изменить</a>
-        <form method="post" action="{{ url_for('delete', machine_id=m.id) }}" style="display:inline">
-          <button type="submit" onclick="return confirm('Удалить станок {{ m.model }}?')">Удалить</button>
+      <td class="actions">
+        <a class="btn" href="{{ url_for('edit', machine_id=m.id) }}">Изменить</a>
+        <form class="inline-form" method="post" action="{{ url_for('delete', machine_id=m.id) }}">
+          <button class="btn btn-danger" type="submit"
+            onclick="return confirm('Удалить станок {{ m.model }}?')">Удалить</button>
         </form>
       </td>
     </tr>
