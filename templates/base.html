@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Каталог станков с ЧПУ{% endblock %}</title>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="{{ url_for('index') }}">Список станков</a> |
+      <a href="{{ url_for('create') }}">Добавить станок</a>
+    </nav>
+    <hr>
+  </header>
+
+  {% with messages = get_flashed_messages() %}
+  {% if messages %}
+  <ul>
+    {% for msg in messages %}
+    <li>{{ msg }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+
+</html>

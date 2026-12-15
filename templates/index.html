@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Парк станков с ЧПУ{% endblock %}
+
+{% block content %}
+<h1>Парк станков с ЧПУ</h1>
+
+<form method="get" action="{{ url_for('index') }}">
+  <label for="q">Поиск по названию/модели:</label>
+  <input id="q" type="text" name="q" value="{{ search }}" placeholder="Например, CTX или VF-2">
+  <button type="submit">Найти</button>
+  {% if search %}
+  <a href="{{ url_for('index') }}">Сбросить</a>
+  {% endif %}
+</form>
+
+<p>Найдено станков: {{ machines|length }}</p>
+
+{% if machines %}
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Модель</th>
+      <th>Тип</th>
+      <th>Система ЧПУ</th>
+      <th>Производитель</th>
+      <th>Инв. номер</th>
+      <th>Описание</th>
+      <th>Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in machines %}
+    <tr>
+      <td>{{ m.id }}</td>
+      <td>{{ m.model }}</td>
+      <td>{{ m.machine_type }}</td>
+      <td>{{ m.cnc_system }}</td>
+      <td>{{ m.machine_manufacturer }}</td>
+      <td>{{ m.inventory_number }}</td>
+      <td>{{ m.machine_description or '—' }}</td>
+      <td>
+        <a href="{{ url_for('edit', machine_id=m.id) }}">Изменить</a>
+        <form method="post" action="{{ url_for('delete', machine_id=m.id) }}" style="display:inline">
+          <button type="submit" onclick="return confirm('Удалить станок {{ m.model }}?')">Удалить</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Станков пока нет или по запросу ничего не найдено.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Редактировать станок{% endblock %}
+
+{% block content %}
+<h1>Редактировать станок #{{ machine.id }}</h1>
+
+<form method="post" action="{{ url_for('edit', machine_id=machine.id) }}">
+  <p>
+    <label for="model">Модель*:</label><br>
+    <input id="model" type="text" name="model" value="{{ machine.model }}" required>
+  </p>
+  <p>
+    <label for="machine_type">Тип станка*:</label><br>
+    <input id="machine_type" type="text" name="machine_type" value="{{ machine.machine_type }}" required>
+  </p>
+  <p>
+    <label for="cnc_system">Система ЧПУ*:</label><br>
+    <input id="cnc_system" type="text" name="cnc_system" value="{{ machine.cnc_system }}" required>
+  </p>
+  <p>
+    <label for="machine_manufacturer">Производитель*:</label><br>
+    <input id="machine_manufacturer" type="text" name="machine_manufacturer" value="{{ machine.machine_manufacturer }}"
+      required>
+  </p>
+  <p>
+    <label for="inventory_number">Инвентарный номер*:</label><br>
+    <input id="inventory_number" type="text" name="inventory_number" value="{{ machine.inventory_number }}" required>
+  </p>
+  <p>
+    <label for="machine_description">Описание:</label><br>
+    <textarea id="machine_description" name="machine_description" rows="3"
+      cols="40">{{ machine.machine_description or '' }}</textarea>
+  </p>
+  <button type="submit">Обновить</button>
+  <a href="{{ url_for('index') }}">Отмена</a>
+</form>
+{% endblock %}
